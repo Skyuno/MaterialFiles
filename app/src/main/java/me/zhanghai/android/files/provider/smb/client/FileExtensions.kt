@@ -29,8 +29,10 @@ internal fun File.serverCopy(
     listener: ProgressListener?
 ) {
     val resumeKey = requestResumeKey()
-    var maxChunkSize = 1024 * 1024L
-    var maxNumberOfChunks = 16L
+    // Increase chunk size from 1MB to 8MB for better SMB3 performance
+    var maxChunkSize = 8 * 1024 * 1024L
+    // Increase max chunks from 16 to 64 to leverage Multi-Credit
+    var maxNumberOfChunks = 64L
     var maxRequestSize = maxNumberOfChunks * maxChunkSize
     var totalBytesWritten = 0L
     while (true) {

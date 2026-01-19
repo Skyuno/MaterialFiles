@@ -17,7 +17,8 @@ fun InputStream.copyTo(
     intervalMillis: Long,
     listener: ((Long) -> Unit)?
 ) {
-    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+    // Use 4MB buffer for SMB3 high-performance transfers (was 8KB DEFAULT_BUFFER_SIZE)
+    val buffer = ByteArray(4 * 1024 * 1024)
     var lastProgressMillis = System.currentTimeMillis()
     var copiedSize = 0L
     while (true) {

@@ -293,7 +293,8 @@ abstract class AbstractFileByteChannel(
     }
 
     companion object {
-        private const val BUFFER_SIZE = 1024 * 1024
+        // Increase buffer from 1MB to 4MB for better SMB3 performance
+        private const val BUFFER_SIZE = 4 * 1024 * 1024
         private const val TIMEOUT_MILLIS = 15_000L
     }
 }
